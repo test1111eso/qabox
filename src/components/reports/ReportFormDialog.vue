@@ -14,7 +14,7 @@ import { ElMessage } from 'element-plus';
 import { DocumentCopy, Refresh, Monitor } from '@element-plus/icons-vue';
 
 const QA_BYPASS_DOC_URL =
-  'https://docs.google.com/document/d/1yMUBr39HqPE-I2gVyY57YT9cPubu3K9HxJndfOEmLXw/edit?pli=1&tab=t.0';
+  'https://docs.google.com/document/d/1QM2QWtutxTCNLWHNro3UCfceO9qhjBoSKeOzA1YZnCs/edit?usp=sharing';
 
 const props = defineProps<{
   modelValue: boolean;
@@ -771,7 +771,7 @@ async function copyPreviewText() {
               <el-input
                 v-model="env"
                 type="textarea"
-                :rows="2"
+                :rows="5"
                 placeholder="點擊上方快速帶入，或在此自行輸入網址（可多行）"
               />
             </div>
@@ -929,7 +929,7 @@ async function copyPreviewText() {
             <el-input
               v-model="testSteps"
               type="textarea"
-              :rows="3"
+              :rows="7"
               placeholder="在此輸入測試步驟..."
             />
           </div>

@@ -159,13 +159,22 @@ export function parseReportNotesToFields(
 
   const testerNotes = extractField(/(?:測試員備註|QA備註)[^\S\r\n]*[：:][^\S\r\n]*([^\n]+)/i);
 
+  const blockStopLabels =
+    '案件編號|專案名稱|測試日期|日期|測試人員|工程人員|測試母單|母單|測試子單|子單|軟體版本|軟體版號|版號|測試環境|測試裝置|裝置|設備|卡片|測試案例|網址|連結|Ticket|URL|測試步驟|工單說明|風險評估|通過率(?:\\(%\\))?|測試員備註|QA備註|備註|處理狀態';
+
   const versionMatch = text.match(
-    /軟體版本[^\S\r\n]*[：:]\n?([\s\S]*?)(?=\n測試環境|\n測試裝置|\n測試案例|\n測試步驟|\n工單說明|\n風險評估|$)/i
+    new RegExp(
+      `(?:軟體版本|軟體版號|版號)[^\\S\\r\\n]*[：:][^\\S\\r\\n]*([\\s\\S]*?)(?=\\r?\\n[^\\S\\r\\n]*(?:${blockStopLabels})[^\\S\\r\\n]*[：:]|\\r?\\n[^\\S\\r\\n]*(?:測試母單|母單|測試子單|子單)[^\\S\\r\\n]+#|\\r?\\n(?:測試環境|測試裝置|測試案例|測試步驟|工單說明|風險評估)|$)`,
+      'i'
+    )
   );
   const version = versionMatch ? versionMatch[1].trim() : '';
 
   const envMatch = text.match(
-    /測試環境[^\S\r\n]*[：:]\n?([\s\S]*?)(?=\n測試裝置|\n測試案例|\n測試步驟|\n工單說明|\n風險評估|$)/i
+    new RegExp(
+      `測試環境[^\\S\\r\\n]*[：:][^\\S\\r\\n]*([\\s\\S]*?)(?=\\r?\\n[^\\S\\r\\n]*(?:${blockStopLabels})[^\\S\\r\\n]*[：:]|\\r?\\n[^\\S\\r\\n]*(?:測試母單|母單|測試子單|子單)[^\\S\\r\\n]+#|\\r?\\n(?:測試裝置|測試案例|測試步驟|工單說明|風險評估)|$)`,
+      'i'
+    )
   );
   const env = envMatch ? envMatch[1].trim() : '';
 
